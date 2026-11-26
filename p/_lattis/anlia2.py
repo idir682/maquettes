@@ -91,6 +91,7 @@ body{font-size:18px}
 .photos figcaption{position:absolute;left:0;bottom:0;padding:10px 16px;background:var(--ardoise);font:800 26px/1 var(--d);text-transform:uppercase}
 .photos small{position:absolute;right:10px;top:8px;font-size:12px;color:#fff;opacity:.85;text-shadow:0 1px 3px #000}
 .hero::after{background:linear-gradient(180deg,rgba(21,24,28,.6) 0%,rgba(21,24,28,.35) 40%,rgba(21,24,28,.9) 100%),linear-gradient(90deg,rgba(21,24,28,.85),rgba(21,24,28,.1) 70%)}
+.ml{border-top:1px solid var(--line);padding-block:16px;font-size:14px;color:var(--zinc)}.ml summary{cursor:pointer;font-weight:600}.ml p{margin-top:8px;max-width:80ch;line-height:1.6}
 @media (max-width:980px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.atouts{grid-template-columns:repeat(2,minmax(0,1fr))}.form2,.faq2 .cols2{grid-template-columns:1fr}.hero .w{padding-top:104px;min-height:0}.ft .cols>div:first-child{grid-column:1/-1}}
 @media (max-width:600px){.photos{grid-template-columns:1fr 1fr}.photos figure:first-child{grid-column:1/-1}.photos figcaption{font-size:20px;padding:8px 12px}.grid{grid-template-columns:1fr 1fr;gap:10px}.svc{padding:18px 14px}.svc h3{font-size:23px}.svc p{font-size:15px}.svc svg{width:38px;height:38px}.zone2{grid-template-columns:1fr}.atouts b{font-size:26px}.atouts div{padding:22px 16px}.hero .acts{display:grid;grid-template-columns:1fr;width:100%}.hero .acts .btn{justify-content:center}.ticks{font-size:16px}}
 @media (prefers-reduced-motion:reduce){[data-r]{opacity:1;transform:none}}
@@ -228,7 +229,8 @@ def build():
       <div><h4>Secteur</h4><p>Mulhouse et 30 km autour</p><p>Besançon et 30 km autour</p></div>
     </div>
   </div>
-  <div class="w"><div class="cp"><span>© ANLIA Nettoyage</span><span>Site réalisé par <a href="https://agenceturbo.fr">Agence Turbo</a></span></div></div>
+  <div class="w"><details class="ml"><summary>Mentions légales</summary><p>ANLIA, SAS (nom commercial ANLIA Nettoyage). Siège : 12 rue de la Sablonnière, 68120 Pfastatt. SIREN 929 108 611, SIRET 929 108 611 00021, RCS Mulhouse. Président et directeur de la publication : Idir Djorf. Contact : 07 49 30 83 54, anlianettoyage@gmail.com. Hébergement du site : à compléter à la mise en ligne. Photos d'illustration : Pexels et Unsplash (licences libres).</p></details></div>
+  <div class="w"><div class="cp"><span>© ANLIA Nettoyage · SIRET 929 108 611 00021</span><span>Site réalisé par <a href="https://agenceturbo.fr">Agence Turbo</a></span></div></div>
 </footer>
 
 <div class="dock"><a class="btn ghost" href="{TELH}"><span>Appeler</span></a><a class="btn go" href="#devis"><span>Devis gratuit</span></a></div>
