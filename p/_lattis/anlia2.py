@@ -86,8 +86,13 @@ body{font-size:18px}
 .faq2 .cols2{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(30px,5vw,80px)}
 .ft .cols{grid-template-columns:1.4fr 1fr 1fr}
 [data-r]{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease)}[data-r].in{opacity:1;transform:none}
+.photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:var(--ardoise);position:relative}
+.photos figure{position:relative;margin:0;aspect-ratio:4/3;overflow:hidden}.photos img{width:100%;height:100%;object-fit:cover;display:block}
+.photos figcaption{position:absolute;left:0;bottom:0;padding:10px 16px;background:var(--ardoise);font:800 26px/1 var(--d);text-transform:uppercase}
+.photos small{position:absolute;right:10px;top:8px;font-size:12px;color:#fff;opacity:.85;text-shadow:0 1px 3px #000}
+.hero::after{background:linear-gradient(180deg,rgba(21,24,28,.6) 0%,rgba(21,24,28,.35) 40%,rgba(21,24,28,.9) 100%),linear-gradient(90deg,rgba(21,24,28,.85),rgba(21,24,28,.1) 70%)}
 @media (max-width:980px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.atouts{grid-template-columns:repeat(2,minmax(0,1fr))}.form2,.faq2 .cols2{grid-template-columns:1fr}.hero .w{padding-top:104px;min-height:0}.ft .cols>div:first-child{grid-column:1/-1}}
-@media (max-width:600px){.grid{grid-template-columns:1fr 1fr;gap:10px}.svc{padding:18px 14px}.svc h3{font-size:23px}.svc p{font-size:15px}.svc svg{width:38px;height:38px}.zone2{grid-template-columns:1fr}.atouts b{font-size:26px}.atouts div{padding:22px 16px}.hero .acts{display:grid;grid-template-columns:1fr;width:100%}.hero .acts .btn{justify-content:center}.ticks{font-size:16px}}
+@media (max-width:600px){.photos{grid-template-columns:1fr 1fr}.photos figure:first-child{grid-column:1/-1}.photos figcaption{font-size:20px;padding:8px 12px}.grid{grid-template-columns:1fr 1fr;gap:10px}.svc{padding:18px 14px}.svc h3{font-size:23px}.svc p{font-size:15px}.svc svg{width:38px;height:38px}.zone2{grid-template-columns:1fr}.atouts b{font-size:26px}.atouts div{padding:22px 16px}.hero .acts{display:grid;grid-template-columns:1fr;width:100%}.hero .acts .btn{justify-content:center}.ticks{font-size:16px}}
 @media (prefers-reduced-motion:reduce){[data-r]{opacity:1;transform:none}}
 '''
 
@@ -112,12 +117,12 @@ def build():
     os.makedirs(OUT + '/img', exist_ok=True)
     if os.path.isdir(OUT + '/fonts'): shutil.rmtree(OUT + '/fonts')
     shutil.copytree(LATTIS + '/fonts', OUT + '/fonts')
-    for n in ['bm1']:
+    for n in ['bm1', 'bm2']:
         if os.path.exists(f'{OUT}/img/{n}.webp'): os.remove(f'{OUT}/img/{n}.webp')
-    shutil.copy(f'{ROOT}/_img/bm2.webp', f'{OUT}/img/bm2.webp')
+    for n in ['net-equipe', 'net-vitre', 'net-bureau', 'net-sol']: shutil.copy(f'{ROOT}/_img/{n}.webp', f'{OUT}/img/{n}.webp')
     css = open(H + '/base.css').read()
     css = (css.replace('--tuile:#c4532f', f'--tuile:{ACC}').replace('--tuile-hi:#d9643c', f'--tuile-hi:{ACC_HI}')
-              .replace('196,83,47', ACC_RGB).replace('url(img/toit.webp)', 'url(img/bm2.webp)')) + CSS_ADD
+              .replace('196,83,47', ACC_RGB).replace('url(img/toit.webp)', 'url(img/net-equipe.webp)')) + CSS_ADD
     logo = f'<svg viewBox="0 0 40 40" aria-hidden="true">{LOGO_SVG}</svg>ANLIA'
     h1 = ''.join(f'<span class="ln"><span>{l}</span></span>' for l in ['Entreprise', 'de nettoyage', '<em>Mulhouse · Besançon</em>'])
     svcs = ''.join(f'<div class="svc" data-r><svg viewBox="0 0 48 48" aria-hidden="true">{I[k]}</svg><h3>{e(t)}</h3><p>{e(p)}</p></div>' for k, t, p in SERVICES)
@@ -170,6 +175,8 @@ def build():
     <div class="grid">{svcs}</div>
   </div>
 </section>
+
+<section class="photos" aria-label="Photos"><figure data-r><img src="img/net-vitre.webp" alt="Nettoyage d'une vitre à la raclette" loading="lazy"><figcaption>Vitres</figcaption></figure><figure data-r><img src="img/net-bureau.webp" alt="Aspiration de la moquette d'un bureau" loading="lazy"><figcaption>Bureaux</figcaption></figure><figure data-r><img src="img/net-sol.webp" alt="Nettoyage d'un sol carrelé" loading="lazy"><figcaption>Sols</figcaption></figure><small>Photos d'illustration</small></section>
 
 <section class="atouts-wrap" aria-label="Nos engagements"><div class="atouts">{atouts}</div></section>
 

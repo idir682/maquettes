@@ -63,7 +63,7 @@ button,input{font:inherit;color:inherit}
 /* héros : la photo se pose tuile par tuile */
 .hero{position:relative;height:100svh;min-height:640px;overflow:hidden}
 .tiles{position:absolute;inset:0;display:grid;grid-template-columns:repeat(var(--c),1fr);grid-template-rows:repeat(var(--r),1fr);perspective:1400px}
-.tiles i{background-image:url(img/bm2.webp);background-size:calc(var(--c)*100%) calc(var(--r)*100%);transform-origin:50% 0;backface-visibility:hidden}
+.tiles i{background-image:url(img/net-equipe.webp);background-size:calc(var(--c)*100%) calc(var(--r)*100%);transform-origin:50% 0;backface-visibility:hidden}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(21,24,28,.55) 0%,rgba(21,24,28,.1) 35%,rgba(21,24,28,.85) 100%),linear-gradient(90deg,rgba(21,24,28,.75),rgba(21,24,28,0) 60%);pointer-events:none}
 .hero .w{position:relative;z-index:2;height:100%;display:grid;align-content:end;padding-bottom:clamp(40px,7vh,90px);gap:28px}
 .hero h1{font:900 clamp(64px,13.5vw,220px)/.82 var(--d);text-transform:uppercase;letter-spacing:-.005em}
@@ -256,8 +256,13 @@ body{font-size:18px}
 .faq2 .cols2{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(30px,5vw,80px)}
 .ft .cols{grid-template-columns:1.4fr 1fr 1fr}
 [data-r]{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease)}[data-r].in{opacity:1;transform:none}
+.photos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;background:var(--ardoise);position:relative}
+.photos figure{position:relative;margin:0;aspect-ratio:4/3;overflow:hidden}.photos img{width:100%;height:100%;object-fit:cover;display:block}
+.photos figcaption{position:absolute;left:0;bottom:0;padding:10px 16px;background:var(--ardoise);font:800 26px/1 var(--d);text-transform:uppercase}
+.photos small{position:absolute;right:10px;top:8px;font-size:12px;color:#fff;opacity:.85;text-shadow:0 1px 3px #000}
+.hero::after{background:linear-gradient(180deg,rgba(21,24,28,.6) 0%,rgba(21,24,28,.35) 40%,rgba(21,24,28,.9) 100%),linear-gradient(90deg,rgba(21,24,28,.85),rgba(21,24,28,.1) 70%)}
 @media (max-width:980px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.atouts{grid-template-columns:repeat(2,minmax(0,1fr))}.form2,.faq2 .cols2{grid-template-columns:1fr}.hero .w{padding-top:104px;min-height:0}.ft .cols>div:first-child{grid-column:1/-1}}
-@media (max-width:600px){.grid{grid-template-columns:1fr 1fr;gap:10px}.svc{padding:18px 14px}.svc h3{font-size:23px}.svc p{font-size:15px}.svc svg{width:38px;height:38px}.zone2{grid-template-columns:1fr}.atouts b{font-size:26px}.atouts div{padding:22px 16px}.hero .acts{display:grid;grid-template-columns:1fr;width:100%}.hero .acts .btn{justify-content:center}.ticks{font-size:16px}}
+@media (max-width:600px){.photos{grid-template-columns:1fr 1fr}.photos figure:first-child{grid-column:1/-1}.photos figcaption{font-size:20px;padding:8px 12px}.grid{grid-template-columns:1fr 1fr;gap:10px}.svc{padding:18px 14px}.svc h3{font-size:23px}.svc p{font-size:15px}.svc svg{width:38px;height:38px}.zone2{grid-template-columns:1fr}.atouts b{font-size:26px}.atouts div{padding:22px 16px}.hero .acts{display:grid;grid-template-columns:1fr;width:100%}.hero .acts .btn{justify-content:center}.ticks{font-size:16px}}
 @media (prefers-reduced-motion:reduce){[data-r]{opacity:1;transform:none}}
 </style>
 </head>
@@ -286,6 +291,8 @@ body{font-size:18px}
     <div class="grid"><div class="svc" data-r><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="6" width="32" height="36"/><path d="M24 6v36M8 24h32M13 15c4-3 8-3 11 0"/></svg><h3>Vitres</h3><p>Particuliers et professionnels</p></div><div class="svc" data-r><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 34l20-11 20 11-20 11z"/><path d="M14 28.5l20 11M34 28.5l-20 11"/><circle cx="30" cy="12" r="7"/><path d="M30 2v3"/></svg><h3>Décapage des sols</h3><p>Remise en état de tous types de sols</p></div><div class="svc" data-r><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 42V20L24 8l18 12v22z"/><path d="M18 42V30h12v12"/><path d="M34 4l3 3M40 10l3-1M38 3l1-2"/></svg><h3>Fin de chantier</h3><p>Maisons, appartements, locaux</p></div><div class="svc" data-r><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 42V6h20v36M28 42V18h14v24M13 12h4M19 12h4M13 19h4M19 19h4M13 26h4M19 26h4M33 24h4M33 31h4M4 42h40"/></svg><h3>Bureaux</h3><p>Entretien ponctuel ou régulier</p></div><div class="svc" data-r><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M4 16h40l-4-10H8zM7 16v26h34V16M19 42V28h10v14"/></svg><h3>Commerces et vitrines</h3><p>Boutiques, vitrines, locaux</p></div><div class="svc" data-r><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 42V6h28v36M16 12h5M27 12h5M16 19h5M27 19h5M16 26h5M27 26h5M21 42v-8h6v8M4 42h40"/></svg><h3>Copropriétés</h3><p>Parties communes d&#x27;immeubles</p></div><div class="svc" data-r><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 22L24 8l18 14M10 19v23h28V19"/><path d="M20 42V31h8v11M34 4v8"/><path d="M30 30l3 3 6-7"/></svg><h3>Avant vente ou location</h3><p>Logement propre pour la visite</p></div><a class="svc cta" href="#devis" data-r><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 24h30M28 14l10 10-10 10"/></svg><h3>Devis gratuit</h3><p>Réponse rapide</p></a></div>
   </div>
 </section>
+
+<section class="photos" aria-label="Photos"><figure data-r><img src="img/net-vitre.webp" alt="Nettoyage d'une vitre à la raclette" loading="lazy"><figcaption>Vitres</figcaption></figure><figure data-r><img src="img/net-bureau.webp" alt="Aspiration de la moquette d'un bureau" loading="lazy"><figcaption>Bureaux</figcaption></figure><figure data-r><img src="img/net-sol.webp" alt="Nettoyage d'un sol carrelé" loading="lazy"><figcaption>Sols</figcaption></figure><small>Photos d'illustration</small></section>
 
 <section class="atouts-wrap" aria-label="Nos engagements"><div class="atouts"><div data-r><b>Devis gratuit</b><span>Sans engagement</span></div><div data-r><b>Sous 24 à 48 h</b><span>Selon disponibilités</span></div><div data-r><b>Matériel pro</b><span>Produits professionnels</span></div><div data-r><b>Particuliers et pros</b><span>Ponctuel ou contrat</span></div></div></section>
 
